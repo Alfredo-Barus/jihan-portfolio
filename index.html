@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jihan Aulia Zahrani · Presenter, MC, VO & Talent</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F7F4EF;--bg2:#EEEAE2;--white:#FFFFFF;
+  --black:#0E0E0E;--navy:#0D1B2A;--gray:#636363;--gray2:#ABABAB;
+  --pink:#F03E6A;--pink-light:#FECDD9;--pink-pale:#FFF0F4;
+  --yellow:#FFCB2F;--yellow-pale:#FFFBEA;
+  --teal:#00BFA6;--teal-pale:#E5FAF6;
+  --purple:#6C3FF5;--purple-pale:#F0EBFF;
+  --orange:#FF7040;--orange-pale:#FFF0E8;
+  --border:rgba(14,14,14,0.09);
+  --shadow:0 2px 14px rgba(14,14,14,0.07);
+  --shadow-md:0 6px 28px rgba(14,14,14,0.10);
+  --shadow-lg:0 18px 60px rgba(14,14,14,0.14);
+  --pad:5rem;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--black);font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.75;overflow-x:hidden;}
+h1,h2,h3,.logo,.stat-num,.ach-title,.cert-name,.skc-name,.lang-name-new,.gallery-label,.contact-title,.footer-logo,.card-name{font-family:'Montserrat',sans-serif;}
+@media(min-width:961px){body{cursor:none;}}
+.cursor{width:10px;height:10px;background:var(--pink);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s;display:none;}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--pink);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s,top .12s;opacity:.4;display:none;}
+@media(min-width:961px){.cursor,.cursor-ring{display:block;}}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--pink);border-radius:2px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--pad);background:rgba(247,244,239,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);animation:fadeDown .6s ease both;}
+.logo{font-size:1.3rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:1.8rem;align-items:center;}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:500;font-family:'Inter',sans-serif;transition:color .2s;position:relative;padding-bottom:3px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .25s;border-radius:1px;}
+.nav-links a:hover,.nav-links a.active{color:var(--black);}
+.nav-links a.active::after,.nav-links a:hover::after{transform:scaleX(1);}
+.btn-nav{background:var(--black)!important;color:var(--white)!important;padding:.5rem 1.4rem!important;border-radius:100px!important;font-size:13px!important;font-weight:600!important;transition:all .2s!important;}
+.btn-nav:hover{background:var(--pink)!important;transform:translateY(-1px)!important;}
+.btn-nav::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:6px;background:none;border:none;}
+.hamburger span{width:20px;height:1.5px;background:var(--black);border-radius:2px;transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+.mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:rgba(247,244,239,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:190;padding:1.5rem var(--pad);flex-direction:column;gap:.8rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--gray);text-decoration:none;font-size:15px;font-weight:500;padding:.6rem 0;border-bottom:1px solid var(--border);font-family:'Inter',sans-serif;}
+.mobile-menu .btn-mob{background:var(--black);color:var(--white)!important;padding:.85rem 2rem;border-radius:100px;text-align:center;border:none!important;margin-top:.5rem;font-weight:700;}
+
+/* FLOAT SOCIAL */
+.float-social{position:fixed;left:1.5rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.7rem;z-index:90;animation:fadeIn 1s ease 1s both;}
+.float-social a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--border);border-radius:50%;color:var(--gray2);text-decoration:none;transition:all .25s;box-shadow:var(--shadow);}
+.float-social a:hover{background:var(--pink);border-color:var(--pink);color:var(--white);transform:scale(1.12);}
+.float-social svg{width:14px;height:14px;fill:currentColor;}
+
+/* HERO */
+#hero{min-height:100vh;padding:9rem var(--pad) 5rem;position:relative;overflow:hidden;display:flex;align-items:center;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none;}
+.blob-1{width:520px;height:520px;background:var(--pink);top:-120px;right:-120px;}
+.blob-2{width:420px;height:420px;background:var(--yellow);bottom:-60px;left:-80px;}
+.blob-3{width:320px;height:320px;background:var(--teal);top:35%;right:28%;}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center;width:100%;max-width:1200px;margin:0 auto;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--pink-pale);border:1px solid var(--pink-light);padding:.38rem 1rem;border-radius:100px;font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--pink);margin-bottom:1.6rem;animation:fadeUp .7s ease .2s both;font-family:'Inter',sans-serif;}
+.badge-dot{width:7px;height:7px;background:var(--pink);border-radius:50%;animation:pulse 2s infinite;}
+.hero-name{font-size:clamp(3rem,6.5vw,6rem);font-weight:900;line-height:.97;letter-spacing:-3px;animation:fadeUp .7s ease .3s both;color:var(--navy);}
+.hero-name .line2{display:block;position:relative;}
+.hero-name .line2::after{content:'';position:absolute;left:0;bottom:5px;right:0;height:14px;background:var(--yellow);z-index:-1;border-radius:3px;opacity:.65;}
+.hero-roles{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.4rem 0 2rem;animation:fadeUp .7s ease .4s both;}
+.role-chip{padding:.32rem 1rem;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:.02em;border:1.5px solid;font-family:'Inter',sans-serif;}
+.chip-pink{background:var(--pink-pale);color:var(--pink);border-color:var(--pink-light);}
+.chip-teal{background:var(--teal-pale);color:var(--teal);border-color:rgba(0,191,166,.28);}
+.chip-purple{background:var(--purple-pale);color:var(--purple);border-color:rgba(108,63,245,.26);}
+.chip-orange{background:var(--orange-pale);color:var(--orange);border-color:rgba(255,112,64,.28);}
+.hero-desc{font-size:15.5px;color:var(--gray);max-width:460px;line-height:1.85;animation:fadeUp .7s ease .45s both;margin-bottom:2.4rem;}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;animation:fadeUp .7s ease .5s both;}
+.btn-primary{background:var(--black);color:var(--white);padding:.82rem 2.2rem;border-radius:100px;font-size:13.5px;font-weight:700;text-decoration:none;display:inline-block;transition:all .25s;letter-spacing:.02em;font-family:'Montserrat',sans-serif;}
+.btn-primary:hover{background:var(--pink);transform:translateY(-2px);box-shadow:0 8px 24px rgba(240,62,106,.3);}
+.btn-secondary{background:var(--white);color:var(--black);padding:.82rem 2.2rem;border-radius:100px;font-size:13.5px;font-weight:600;text-decoration:none;display:inline-block;border:1.5px solid rgba(14,14,14,.18);transition:all .25s;font-family:'Montserrat',sans-serif;}
+.btn-secondary:hover{border-color:var(--black);transform:translateY(-2px);}
+
+/* LANYARD */
+.hero-right{display:flex;justify-content:center;align-items:flex-start;padding-top:3rem;animation:fadeUp .7s ease .5s both;}
+.lanyard-container{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:top center;}
+.l-string{width:3px;height:90px;background:linear-gradient(to bottom,var(--bg2),var(--gray2));border-radius:2px;margin-bottom:-1px;}
+.l-clip{width:22px;height:15px;border:2.5px solid var(--gray2);border-bottom:none;border-radius:11px 11px 0 0;margin-bottom:-2px;}
+.id-card{width:205px;background:var(--white);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg),0 0 0 1px rgba(0,0,0,.04);}
+.card-top{height:82px;background:linear-gradient(135deg,var(--pink),var(--purple));position:relative;overflow:hidden;}
+.card-top::before{content:'';position:absolute;top:-35px;right:-35px;width:130px;height:130px;background:rgba(255,255,255,.1);border-radius:50%;}
+.card-top::after{content:'PORTFOLIO ID';position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:700;letter-spacing:.28em;color:rgba(255,255,255,.85);font-family:'Montserrat',sans-serif;}
+.card-avatar{width:90px;height:90px;border-radius:50%;border:3px solid var(--white);margin:-45px auto 0;overflow:hidden;display:block;position:relative;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.1);background:var(--bg2);}
+.card-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 5%;}
+.card-body{padding:.85rem 1.2rem 1.3rem;text-align:center;}
+.card-name{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--black);line-height:1.2;margin-bottom:4px;}
+.card-role-tag{font-size:9px;font-weight:600;color:var(--pink);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;font-family:'Inter',sans-serif;}
+.card-divider{height:1px;background:var(--border);margin-bottom:11px;}
+.card-info{font-size:9.5px;color:var(--gray);line-height:1.85;}
+.card-info strong{color:var(--black);font-weight:600;}
+.card-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px;}
+.card-chip{padding:2px 8px;border-radius:100px;font-size:8px;font-weight:700;font-family:'Inter',sans-serif;}
+.sticker{position:absolute;font-family:'Montserrat',sans-serif;font-weight:800;pointer-events:none;user-select:none;white-space:nowrap;font-size:10px;padding:5px 11px;border-radius:100px;box-shadow:var(--shadow-md);}
+.sticker-1{top:22px;right:-68px;background:var(--yellow);color:var(--black);transform:rotate(14deg);}
+.sticker-2{bottom:55px;left:-63px;background:var(--teal);color:var(--white);transform:rotate(-10deg);}
+.scroll-hint{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;animation:fadeIn 1s ease 1.5s both;}
+.scroll-hint p{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray2);font-weight:600;font-family:'Montserrat',sans-serif;}
+.scroll-arrow{width:28px;height:28px;border:1.5px solid var(--gray2);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:bounce 2s ease-in-out infinite;color:var(--gray2);font-size:11px;}
+
+/* COMMON */
+.sec-pad{padding:6.5rem var(--pad);}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-bottom:.9rem;font-family:'Inter',sans-serif;}
+.eyebrow-line{width:28px;height:1.5px;background:var(--pink);border-radius:1px;}
+.section-title{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:900;line-height:1.08;letter-spacing:-1.5px;margin-bottom:1.2rem;color:var(--navy);}
+.section-title em{font-style:normal;color:var(--pink);}
+
+/* ABOUT */
+#about{background:var(--white);}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.35fr;gap:5.5rem;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 5%;border-radius:24px;display:block;}
+.about-img-deco{position:absolute;top:-14px;left:-14px;width:100%;height:100%;border-radius:24px;border:2px dashed var(--pink-light);z-index:-1;}
+.about-tag{position:absolute;bottom:22px;right:-16px;background:var(--yellow);padding:.75rem 1.1rem;border-radius:14px;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:800;color:var(--black);box-shadow:var(--shadow-md);text-align:center;line-height:1.5;}
+.about-sticker{position:absolute;top:22px;right:-16px;background:var(--pink);width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:var(--shadow-md);}
+.about-bio{font-size:15.5px;color:var(--gray);line-height:1.85;margin-bottom:1rem;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2.2rem;}
+.stat-card{background:var(--bg);border-radius:16px;padding:1.1rem;text-align:center;border:1px solid var(--border);transition:all .25s;}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.stat-num{font-size:2.4rem;font-weight:900;letter-spacing:-2px;line-height:1;display:block;}
+.n-pink{color:var(--pink);}.n-teal{color:var(--teal);}.n-purple{color:var(--purple);}
+.stat-label{font-size:11px;color:var(--gray);margin-top:5px;display:block;font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+
+/* GALLERY */
+.gallery-inner{max-width:1200px;margin:0 auto;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.5rem;}
+.gallery-item{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s;display:block;filter:grayscale(15%);}
+.gallery-item:hover img{transform:scale(1.06);filter:grayscale(0%);}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,14,14,.85) 0%,transparent 55%);display:flex;align-items:flex-end;padding:1.2rem;}
+.gallery-label{color:var(--white);font-size:14px;font-weight:700;}
+.gallery-sublabel{color:rgba(255,255,255,.7);font-size:12px;margin-top:2px;font-family:'Inter',sans-serif;}
+.gallery-tag{position:absolute;top:.9rem;left:.9rem;padding:4px 11px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.05em;font-family:'Montserrat',sans-serif;}
+.tag-pink{background:var(--pink);color:#fff;}
+.tag-teal{background:var(--teal);color:#fff;}
+.tag-purple{background:var(--purple);color:#fff;}
+
+/* MEDIA */
+.media-section{margin-top:2.5rem;}
+.media-title{font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:1.2rem;}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+.media-card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:all .25s;}
+.media-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.media-card-inner{padding:1.4rem;}
+.media-label{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:.7rem;font-family:'Inter',sans-serif;}
+.media-name{font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;}
+.media-desc{font-size:12.5px;color:var(--gray);margin-bottom:1rem;line-height:1.6;}
+.audio-player-wrap{background:linear-gradient(135deg,var(--teal-pale),var(--white));border-radius:12px;padding:1rem;display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;}
+.audio-icon{width:40px;height:40px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.audio-icon svg{width:16px;height:16px;fill:white;}
+.audio-info{flex:1;}
+.audio-track{font-size:13px;font-weight:600;color:var(--navy);font-family:'Montserrat',sans-serif;}
+.audio-sub{font-size:11px;color:var(--gray);margin-top:2px;}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:1000;flex-direction:column;align-items:center;justify-content:center;padding:2rem;gap:1.2rem;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:75vh;object-fit:contain;border-radius:12px;}
+.lightbox-caption{color:rgba(255,255,255,.75);font-size:13px;font-family:'Inter',sans-serif;text-align:center;max-width:520px;line-height:1.6;}
+.lightbox-ig-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#E1306C,#833AB4);color:#fff;text-decoration:none;padding:.6rem 1.4rem;border-radius:100px;font-size:13px;font-weight:600;font-family:'Inter',sans-serif;transition:all .25s;margin-top:.2rem;}
+.lightbox-ig-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(225,48,108,.4);}
+.lightbox-ig-btn svg{width:16px;height:16px;fill:white;}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;background:rgba(255,255,255,.1);border:none;border-radius:50%;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.lightbox-close:hover{background:var(--pink);}
+
+/* CERTIFICATES */
+.cert-inner{max-width:1200px;margin:0 auto;}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem;}
+.cert-card{background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:all .3s;cursor:pointer;}
+.cert-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.cert-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;}
+.cert-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s;}
+.cert-card:hover .cert-img-wrap img{transform:scale(1.04);}
+.cert-zoom{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:background .3s;}
+.cert-card:hover .cert-zoom{background:rgba(108,63,245,.12);}
+.cert-zoom-icon{width:48px;height:48px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transform:scale(.8);transition:all .3s;box-shadow:var(--shadow-md);}
+.cert-card:hover .cert-zoom-icon{opacity:1;transform:scale(1);}
+.cert-body{padding:1.2rem 1.5rem 1.4rem;}
+.cert-badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;margin-bottom:.6rem;letter-spacing:.05em;font-family:'Inter',sans-serif;}
+.cert-name{font-size:1rem;font-weight:700;letter-spacing:-.01em;color:var(--navy);margin-bottom:.3rem;line-height:1.35;}
+.cert-org{font-size:12.5px;color:var(--gray);}
+
+/* ACHIEVEMENTS */
+.ach-inner{max-width:1200px;margin:0 auto;}
+.ach-hint{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray2);margin-top:.4rem;margin-bottom:0;font-family:'Inter',sans-serif;}
+.ach-hint svg{width:13px;height:13px;fill:var(--pink);flex-shrink:0;}
+.ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem;}
+.ach-card{background:var(--white);border-radius:18px;padding:1.6rem 1.8rem 1.4rem;border:1px solid var(--border);transition:all .25s;position:relative;overflow:hidden;}
+.ach-card.has-photo{cursor:pointer;}
+.ach-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px;}
+.ach-card.c1::before{background:var(--pink);}
+.ach-card.c2::before{background:var(--teal);}
+.ach-card.c3::before{background:var(--purple);}
+.ach-card.c4::before{background:var(--yellow);}
+.ach-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.ach-card.has-photo:hover .ach-photo-hint{opacity:1;}
+.ach-year-badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;margin-bottom:.65rem;letter-spacing:.05em;font-family:'Inter',sans-serif;}
+.ach-card.c1 .ach-year-badge{background:var(--pink-pale);color:var(--pink);}
+.ach-card.c2 .ach-year-badge{background:var(--teal-pale);color:var(--teal);}
+.ach-card.c3 .ach-year-badge{background:var(--purple-pale);color:var(--purple);}
+.ach-card.c4 .ach-year-badge{background:var(--yellow-pale);color:#8A5A00;}
+.ach-title{font-size:.95rem;font-weight:700;letter-spacing:-.01em;color:var(--navy);margin-bottom:.3rem;line-height:1.35;}
+.ach-org{font-size:12.5px;color:var(--gray);}
+.ach-photo-hint{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--pink);margin-top:.7rem;opacity:0;transition:opacity .25s;font-family:'Inter',sans-serif;}
+.ach-photo-hint svg{width:13px;height:13px;fill:var(--pink);}
+.ach-card.has-photo .ach-photo-hint{opacity:.55;}
+@media(hover:none){.ach-card.has-photo .ach-photo-hint{opacity:.7;}}
+
+/* SKILLS */
+.skills-inner{max-width:1200px;margin:0 auto;}
+.skills-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+.skills-legend{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray);font-weight:500;}
+.legend-dot{width:9px;height:9px;border-radius:50%;}
+.ld-expert{background:var(--pink);}.ld-proficient{background:var(--teal);}.ld-intermediate{background:var(--yellow);}
+.skc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.skc{border-radius:22px;overflow:hidden;position:relative;cursor:default;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;}
+.skc-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s,filter .5s;filter:brightness(.45) saturate(.6);}
+.skc:hover .skc-bg{transform:scale(1.06);filter:brightness(.55) saturate(1);}
+.skc-fallback{position:absolute;inset:0;}
+.skc.lv-expert .skc-fallback{background:linear-gradient(135deg,#1a0a14,#3d1427);}
+.skc.lv-proficient .skc-fallback{background:linear-gradient(135deg,#001a16,#003d33);}
+.skc.lv-intermediate .skc-fallback{background:linear-gradient(135deg,#1a1400,#3d3000);}
+.skc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.25) 55%,transparent 100%);}
+.skc-content{position:relative;z-index:2;padding:1.4rem 1.6rem;}
+.skc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;}
+.skc-icon{font-size:22px;}
+.skc-level{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-family:'Inter',sans-serif;}
+.skc.lv-expert .skc-level{background:rgba(240,62,106,.25);color:#FF8FAE;border:1px solid rgba(240,62,106,.4);}
+.skc.lv-proficient .skc-level{background:rgba(0,191,166,.2);color:#5DECE0;border:1px solid rgba(0,191,166,.35);}
+.skc.lv-intermediate .skc-level{background:rgba(255,203,47,.2);color:#FFE080;border:1px solid rgba(255,203,47,.35);}
+.skc-level-dot{width:5px;height:5px;border-radius:50%;}
+.skc.lv-expert .skc-level-dot{background:#FF8FAE;}
+.skc.lv-proficient .skc-level-dot{background:#5DECE0;}
+.skc.lv-intermediate .skc-level-dot{background:#FFE080;}
+.skc-name{font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.2;margin-bottom:.4rem;}
+.skc-desc{font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.7;}
+.skc.wide{grid-column:span 2;}
+.skills-langs{margin-top:1.1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.lang-card-new{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:1.3rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:all .25s;}
+.lang-card-new:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.lang-flag-big{font-size:1.9rem;flex-shrink:0;}
+.lang-info{flex:1;}
+.lang-name-new{font-size:1rem;font-weight:700;letter-spacing:-.01em;color:var(--navy);margin-bottom:2px;}
+.lang-sub-new{font-size:12px;color:var(--gray);line-height:1.5;}
+.lang-lv-badge{padding:4px 10px;border-radius:100px;font-size:10px;font-weight:700;white-space:nowrap;letter-spacing:.05em;font-family:'Inter',sans-serif;}
+.lb-native{background:var(--pink-pale);color:var(--pink);}
+.lb-prof{background:var(--teal-pale);color:var(--teal);}
+.lb-beg{background:var(--yellow-pale);color:#8A5A00;}
+
+/* CONTACT */
+#contact{background:var(--navy);padding:7rem var(--pad);position:relative;overflow:hidden;}
+.cb1{position:absolute;width:500px;height:500px;background:var(--pink);top:-100px;left:-100px;border-radius:50%;filter:blur(120px);opacity:.13;pointer-events:none;}
+.cb2{position:absolute;width:420px;height:420px;background:var(--purple);bottom:-100px;right:-100px;border-radius:50%;filter:blur(120px);opacity:.14;pointer-events:none;}
+.contact-inner{max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:2;}
+.contact-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem;font-family:'Inter',sans-serif;}
+.contact-title{font-size:clamp(2.2rem,6vw,5rem);font-weight:900;line-height:1.0;letter-spacing:-2px;color:var(--white);margin-bottom:1.2rem;}
+.contact-title .grad{background:linear-gradient(135deg,var(--pink),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.contact-sub{font-size:15.5px;color:rgba(255,255,255,.48);max-width:440px;margin:0 auto 3rem;line-height:1.85;}
+.contact-cards{display:flex;justify-content:center;flex-wrap:wrap;gap:.9rem;margin-bottom:2.4rem;}
+.contact-card{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.5rem;border-radius:100px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--white);text-decoration:none;font-size:13.5px;font-weight:600;transition:all .25s;font-family:'Inter',sans-serif;}
+.contact-card:hover{background:rgba(255,255,255,.14);border-color:var(--pink);color:var(--pink);transform:translateY(-3px);}
+.contact-card.wa-btn{animation:waPulse 2.5s infinite;}
+.contact-card svg{width:15px;height:15px;fill:currentColor;flex-shrink:0;}
+.contact-divider{height:1px;background:rgba(255,255,255,.1);margin:2rem 0;}
+.contact-email{font-size:14px;color:rgba(255,255,255,.38);text-decoration:none;display:inline-block;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:2px;transition:all .25s;word-break:break-all;}
+.contact-email:hover{color:var(--pink);border-color:var(--pink);}
+
+/* FOOTER */
+footer{background:#060C14;padding:2rem var(--pad);border-top:1px solid rgba(255,255,255,.07);}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-size:1.25rem;font-weight:900;letter-spacing:-.03em;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.28);letter-spacing:.02em;}
+.footer-links{display:flex;gap:1.2rem;}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;font-family:'Inter',sans-serif;}
+.footer-links a:hover{color:var(--pink);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:none;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.5);opacity:.5;}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(240,62,106,0);}50%{box-shadow:0 0 0 8px rgba(240,62,106,.15);}}
+
+/* TABLET */
+@media(max-width:960px){
+  :root{--pad:2.5rem;}
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .float-social{display:none;}.sticker{display:none;}
+  #hero{padding:7rem var(--pad) 4rem;min-height:auto;}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .hero-right{padding-top:0;order:2;}.hero-left{order:1;}
+  .hero-desc{max-width:100%;}
+  .about-inner{grid-template-columns:1fr;gap:3rem;}
+  .about-img-wrap{max-width:380px;margin:0 auto;}
+  .about-tag{right:0;}.about-sticker{right:0;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .media-grid{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:repeat(2,1fr);}
+  .ach-grid{grid-template-columns:1fr;}
+  .skc-grid{grid-template-columns:repeat(2,1fr);}
+  .skc.wide{grid-column:span 1;}
+  .skills-langs{grid-template-columns:1fr;}
+  .skills-head{flex-direction:column;align-items:flex-start;}
+  .footer-inner{flex-direction:column;text-align:center;}
+  .footer-links{justify-content:center;}
+  .ach-card.has-photo .ach-photo-hint{opacity:.7;}
+}
+
+/* MOBILE */
+@media(max-width:640px){
+  :root{--pad:1.4rem;}
+  nav{padding:.9rem var(--pad);}
+  .mobile-menu{padding:1.3rem var(--pad);top:54px;}
+  #hero{padding:5.5rem var(--pad) 3rem;}
+  .hero-name{font-size:clamp(2.4rem,11vw,3.2rem);letter-spacing:-1.5px;}
+  .hero-desc{font-size:14.5px;}
+  .hero-btns{flex-direction:column;gap:.7rem;}
+  .btn-primary,.btn-secondary{text-align:center;}
+  .id-card{width:180px;}
+  .l-string{height:60px;}
+  .scroll-hint{display:none;}
+  .section-title{font-size:clamp(1.8rem,8vw,2.4rem);letter-spacing:-1px;}
+  .stats-row{gap:.6rem;}
+  .stat-num{font-size:2rem;}
+  .about-tag{bottom:14px;right:0;font-size:10.5px;padding:.6rem .9rem;}
+  .about-sticker{width:46px;height:46px;font-size:18px;right:0;top:12px;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gallery-item{aspect-ratio:16/9;}
+  .media-grid{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:1fr;}
+  .ach-grid{grid-template-columns:1fr;}
+  .ach-card.has-photo .ach-photo-hint{opacity:.8;}
+  .skc-grid{grid-template-columns:1fr;}
+  .skc.wide{grid-column:span 1;}
+  .skills-langs{grid-template-columns:1fr;}
+  #contact{padding:5rem var(--pad);}
+  .contact-cards{flex-direction:column;align-items:center;}
+  .contact-card{width:100%;max-width:280px;justify-content:center;}
+  footer{padding:1.4rem var(--pad);}
+  .lightbox img{max-height:60vh;}
+}
+@media(max-width:380px){.hero-name{font-size:2.1rem;}.id-card{width:165px;}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img src="" alt="" id="lightboxImg">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+  <a href="#" target="_blank" id="lightboxIgBtn" class="lightbox-ig-btn" style="display:none;">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    Lihat Bukti di Instagram
+  </a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Jihan.az</div>
+  <div class="nav-links">
+    <a href="#about" data-section="about">About</a>
+    <a href="#gallery" data-section="gallery">Gallery</a>
+    <a href="#certificates" data-section="certificates">Certificates</a>
+    <a href="#achievements" data-section="achievements">Achievements</a>
+    <a href="#skills" data-section="skills">Skills</a>
+    <a href="#contact" class="btn-nav" data-section="contact">Hire Me ✦</a>
+  </div>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">About</a>
+  <a href="#gallery" class="mob-link">Gallery</a>
+  <a href="#certificates" class="mob-link">Certificates</a>
+  <a href="#achievements" class="mob-link">Achievements</a>
+  <a href="#skills" class="mob-link">Skills</a>
+  <a href="#contact" class="mob-link btn-mob">Hire Me ✦</a>
+</div>
+
+<!-- FLOAT SOCIAL -->
+<div class="float-social">
+  <a href="https://instagram.com/jihannlia" target="_blank" title="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+  </a>
+  <a href="https://tiktok.com/@namieros" target="_blank" title="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+  </a>
+  <a href="https://wa.me/6289525600595" target="_blank" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="badge-dot"></div>Available for Booking</div>
+      <h1 class="hero-name">Jihan Aulia<br><span class="line2">Zahrani</span></h1>
+      <div class="hero-roles">
+        <span class="role-chip chip-pink">✦ Presenter</span>
+        <span class="role-chip chip-teal">🎙 MC</span>
+        <span class="role-chip chip-purple">🎧 Voice Over</span>
+        <span class="role-chip chip-orange">⭐ Talent</span>
+      </div>
+      <p class="hero-desc">Communication Studies student at STMM MMTC Yogyakarta, bringing energy, clarity, and presence to every stage. From national competitions to major events, I speak with impact.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Hire Me ✦</a>
+        <a href="#gallery" class="btn-secondary">See My Work →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="lanyard-container" id="lanyardEl">
+        <div class="l-string"></div><div class="l-clip"></div>
+        <div class="id-card">
+          <div class="card-top"></div>
+          <div class="card-avatar"><img src="images/jihan.jpeg" alt="Jihan" onerror="this.parentElement.style.background='#f0e8ff'"></div>
+          <div class="card-body">
+            <div class="card-name">Jihan Aulia Zahrani</div>
+            <div class="card-role-tag">Presenter · MC · VO</div>
+            <div class="card-divider"></div>
+            <div class="card-info"><strong>STMM MMTC Yogyakarta</strong><br>Ilmu Komunikasi<br>Yogyakarta, Indonesia</div>
+            <div class="card-chips">
+              <span class="card-chip chip-pink">Public Speaking</span>
+              <span class="card-chip chip-teal">Broadcasting</span>
+            </div>
+          </div>
+        </div>
+        <div class="sticker sticker-1">✦ Award Winner</div>
+        <div class="sticker sticker-2">Open to Work!</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><p>Scroll</p><div class="scroll-arrow">↓</div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec-pad">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <img class="about-img" src="images/jihan.jpeg" alt="Jihan Aulia Zahrani" onerror="this.style.background='#f0e8ff';this.style.minHeight='360px'">
+      <div class="about-img-deco"></div>
+      <div class="about-tag">📍 Yogyakarta<br>Indonesia</div>
+      <div class="about-sticker">🎤</div>
+    </div>
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div>About Me</div>
+      <h2 class="section-title">The Voice That<br><em>Moves the Crowd</em></h2>
+      <p class="about-bio">A passionate and experienced public speaker with a strong foundation in Communication from STMM MMTC Yogyakarta. Skilled across multiple platforms including MC, announcer, and news anchor. I deliver clear, engaging, and impactful communication.</p>
+      <p class="about-bio">With experience in national competitions and hosting major events, I bring confidence, authenticity, and professionalism to every stage — on air, on stage, and on screen.</p>
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-num n-pink">5+</span><span class="stat-label">Awards</span></div>
+        <div class="stat-card"><span class="stat-num n-teal">10+</span><span class="stat-label">Events</span></div>
+        <div class="stat-card"><span class="stat-num n-purple">3</span><span class="stat-label">Languages</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY + MEDIA -->
+<section id="gallery" class="sec-pad" style="background:var(--bg)">
+  <div class="gallery-inner">
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div>In Action</div>
+      <h2 class="section-title">Jihan on Stage &<br><em>Behind the Mic</em></h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox('images/photo1.jpg','speaker as a campus ambassador · Master of Ceremony',null)">
+        <img src="images/photo1.jpg" alt="MC" onerror="this.src='';this.parentElement.style.background='#1a0a14'">
+        <span class="gallery-tag tag-pink">MC</span>
+        <div class="gallery-overlay"><div><div class="gallery-label">speaker as a campus ambassador</div><div class="gallery-sublabel">Master of Ceremony</div></div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/photo2.jpg','Camp 51 Laskar Digital · Public Speaker',null)">
+        <img src="images/photo2.jpg" alt="Public Speaking" onerror="this.src='';this.parentElement.style.background='#001a16'">
+        <span class="gallery-tag tag-teal">Public Speaking</span>
+        <div class="gallery-overlay"><div><div class="gallery-label">Camp 51 Laskar Digital</div><div class="gallery-sublabel">Public Speaker</div></div></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/photo3.jpg','STMM MMTC Yogyakarta · News Presenter',null)">
+        <img src="images/photo3.jpg" alt="Presenter" onerror="this.src='';this.parentElement.style.background='#0d001f'">
+        <span class="gallery-tag tag-purple">Presenter</span>
+        <div class="gallery-overlay"><div><div class="gallery-label">News Presenter</div><div class="gallery-sublabel">STMM MMTC Studio</div></div></div>
+      </div>
+    </div>
+    <div class="media-section reveal">
+      <p class="media-title">🎬 Showreel & Voice Samples</p>
+      <div class="media-grid">
+        <div class="media-card">
+          <div style="position:relative;width:100%;aspect-ratio:16/9;background:#0D1B2A;border-radius:12px 12px 0 0;overflow:hidden;">
+            <video controls style="width:100%;height:100%;display:block;outline:none;" poster="images/photo3.jpg">
+              <source src="images/video1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="media-card-inner">
+            <div class="media-label">▶ VIDEO SHOWREEL</div>
+            <div class="media-name">News Presenter · Live Showreel</div>
+            <div class="media-desc">Watch Jihan in action as a news presenter at STMM MMTC Yogyakarta studio.</div>
+          </div>
+        </div>
+        <div class="media-card">
+          <div class="media-card-inner" style="height:100%;display:flex;flex-direction:column;gap:1rem;">
+            <div>
+              <div class="media-label">🎵 VOICE OVER SAMPLE</div>
+              <div class="media-name">VO Demo · Jihan Aulia Zahrani</div>
+              <div class="media-desc">A voice over sample showcasing tone, pacing, and delivery for radio, narration, and commercial work.</div>
+            </div>
+            <div class="audio-player-wrap">
+              <div class="audio-icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></div>
+              <div class="audio-info">
+                <div class="audio-track">Voice Demo · Jihan A.Z.</div>
+                <div class="audio-sub">Bahasa Indonesia · VO</div>
+              </div>
+            </div>
+            <audio controls style="width:100%;border-radius:8px;">
+              <source src="images/Audio1.mp4" type="audio/mp4">
+            </audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="sec-pad" style="background:var(--white)">
+  <div class="cert-inner">
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div>Certificates</div>
+      <h2 class="section-title">Proof of<br><em>Excellence</em></h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal" onclick="openLightbox('images/cert1.jpg','Sertifikat Internasional · Juara 1 Storytelling · Gebyar Bahasa Internasional 2023',null)">
+        <div class="cert-img-wrap">
+          <img src="images/cert1.jpg" alt="Sertifikat Internasional" onerror="this.src='';this.parentElement.style.background='#e5faf6';this.parentElement.style.minHeight='160px'">
+          <div class="cert-zoom"><div class="cert-zoom-icon">🔍</div></div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-badge" style="background:var(--teal-pale);color:var(--teal)">🌍 International</span>
+          <div class="cert-name">Juara 1 · Storytelling</div>
+          <div class="cert-org">Gebyar Bahasa Internasional · 2023</div>
+        </div>
+      </div>
+      <div class="cert-card reveal" onclick="openLightbox('images/cert2.png','Sertifikat Nasional · Juara 2 Lomba Presenter Berita Tingkat Nasional · Basastra Festival, Padang 2025',null)">
+        <div class="cert-img-wrap">
+          <img src="images/cert2.png" alt="Sertifikat Nasional" onerror="this.src='';this.parentElement.style.background='#f0ebff';this.parentElement.style.minHeight='160px'">
+          <div class="cert-zoom"><div class="cert-zoom-icon">🔍</div></div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-badge" style="background:var(--purple-pale);color:var(--purple)">🏆 National</span>
+          <div class="cert-name">Juara 2 · Lomba Presenter Berita Nasional</div>
+          <div class="cert-org">Basastra Festival · Padang, 2025</div>
+        </div>
+      </div>
+      <div class="cert-card reveal" onclick="openLightbox('images/cert3.jpg','Sertifikat Regional · Finalis Pemilihan Duta Genre · BKKBN Sumatera Barat, Kab. Tanah Datar 2022',null)">
+        <div class="cert-img-wrap">
+          <img src="images/cert3.jpg" alt="Sertifikat Regional" onerror="this.src='';this.parentElement.style.background='#fff0f4';this.parentElement.style.minHeight='160px'">
+          <div class="cert-zoom"><div class="cert-zoom-icon">🔍</div></div>
+        </div>
+        <div class="cert-body">
+          <span class="cert-badge" style="background:var(--pink-pale);color:var(--pink)">📍 Regional</span>
+          <div class="cert-name">Finalis Duta Genre · Tanah Datar</div>
+          <div class="cert-org">BKKBN Sumatera Barat · 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="sec-pad" style="background:var(--bg)">
+  <div class="ach-inner">
+    <div class="reveal">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div>Achievements</div>
+      <h2 class="section-title">Milestones &<br><em>Recognitions</em></h2>
+      <p class="ach-hint">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>
+        Klik kartu untuk melihat foto
+      </p>
+    </div>
+    <div class="ach-grid">
+
+      <div class="ach-card c1 has-photo reveal" onclick="openLightbox('images/ach1.jpg','Master of Ceremony · Festival Gema Takbir Jogja 2025',null)">
+        <span class="ach-year-badge">2025</span>
+        <div class="ach-title">Master of Ceremony</div>
+        <div class="ach-org">Festival Gema Takbir Jogja</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto</div>
+      </div>
+
+      <div class="ach-card c2 has-photo reveal" onclick="openLightbox('images/ach2.jpg','Juara 1 Duta Kampus STMM MMTC Yogyakarta 2024 · 2025 · Klik tombol di bawah untuk melihat bukti penghargaan','https://www.instagram.com/reel/DGhsLhfSP5-/?igsh=MW9oaGhobHZiZHVreA==')">
+        <span class="ach-year-badge">2024 · 2025</span>
+        <div class="ach-title">🥇 1st Place · Campus Ambassador</div>
+        <div class="ach-org">Duta Kampus STMM MMTC Yogyakarta</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto + bukti</div>
+      </div>
+
+      <div class="ach-card c3 has-photo reveal" onclick="openLightbox('images/ach3.jpg','Juara 2 Lomba Presenter Berita Tingkat Nasional · Basastra Festival Padang 2025',null)">
+        <span class="ach-year-badge">2025</span>
+        <div class="ach-title">🥈 2nd Place · National News Presenter</div>
+        <div class="ach-org">Basastra Festival, Padang</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto</div>
+      </div>
+
+      <div class="ach-card c4 has-photo reveal" onclick="openLightbox('images/ach4.jpg','Juara 1 Storytelling · Gebyar Bahasa Internasional 2023',null)">
+        <span class="ach-year-badge">2023</span>
+        <div class="ach-title">🥇 1st Place · International Storytelling</div>
+        <div class="ach-org">Gebyar Bahasa Internasional</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto</div>
+      </div>
+
+      <div class="ach-card c1 has-photo reveal" onclick="openLightbox('images/ach5.jpg','National Debate Representative · Madrasah Fest Nasional West Sumatra 2023',null)">
+        <span class="ach-year-badge">2023</span>
+        <div class="ach-title">National Debate Representative</div>
+        <div class="ach-org">Madrasah Fest Nasional · West Sumatra (Speaker 1)</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto</div>
+      </div>
+
+      <div class="ach-card c2 has-photo reveal" onclick="openLightbox('images/ach6.jpg','Master of Ceremony · One Nagari One Event Tanah Datar 2022 · 2023',null)">
+        <span class="ach-year-badge">2022 · 2023</span>
+        <div class="ach-title">Master of Ceremony</div>
+        <div class="ach-org">One Nagari One Event, Tanah Datar Regency</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto</div>
+      </div>
+
+      <div class="ach-card c3 has-photo reveal" onclick="openLightbox('images/ach7.png','Juara 1 Lomba Puitisasi Islami se Provinsi Sumatera Barat 2021',null)">
+        <span class="ach-year-badge">2021</span>
+        <div class="ach-title">🥇 1st Place · Islamic Poetry Recitation</div>
+        <div class="ach-org">Provincial Competition, West Sumatra</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto</div>
+      </div>
+
+      <div class="ach-card c4 has-photo reveal" onclick="openLightbox('images/ach8.jpg','English Radio Announcer · Radio Luhak Nan Tuo · English Program 2021 & 2023',null)">
+        <span class="ach-year-badge">2021 · 2023</span>
+        <div class="ach-title">English Radio Announcer</div>
+        <div class="ach-org">Radio Luhak Nan Tuo · English Program</div>
+        <div class="ach-photo-hint"><svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L15 14l4 5H5l5-5z"/></svg>Lihat foto</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec-pad" style="background:var(--white)">
+  <div class="skills-inner">
+    <div class="skills-head reveal">
+      <div>
+        <div class="section-eyebrow"><div class="eyebrow-line"></div>Skills</div>
+        <h2 class="section-title">What I <em>Do Best</em></h2>
+      </div>
+      <div class="skills-legend">
+        <div class="legend-item"><div class="legend-dot ld-expert"></div>Expert</div>
+        <div class="legend-item"><div class="legend-dot ld-proficient"></div>Proficient</div>
+        <div class="legend-item"><div class="legend-dot ld-intermediate"></div>Intermediate</div>
+      </div>
+    </div>
+    <div class="skc-grid reveal">
+      <div class="skc lv-expert">
+        <div class="skc-bg" style="background-image:url('images/photo2.jpg')"></div>
+        <div class="skc-fallback"></div><div class="skc-overlay"></div>
+        <div class="skc-content">
+          <div class="skc-top"><span class="skc-icon">🎤</span><div class="skc-level"><div class="skc-level-dot"></div>Expert</div></div>
+          <div class="skc-name">Public Speaking</div>
+          <div class="skc-desc">Confident and engaging on any stage, delivering messages with clarity, energy, and impact.</div>
+        </div>
+      </div>
+      <div class="skc lv-expert">
+        <div class="skc-bg" style="background-image:url('images/photo1.jpg')"></div>
+        <div class="skc-fallback"></div><div class="skc-overlay"></div>
+        <div class="skc-content">
+          <div class="skc-top"><span class="skc-icon">🎙</span><div class="skc-level"><div class="skc-level-dot"></div>Expert</div></div>
+          <div class="skc-name">Master of Ceremony</div>
+          <div class="skc-desc">Experienced MC for campus events, national programs, and formal ceremonies.</div>
+        </div>
+      </div>
+      <div class="skc lv-expert">
+        <div class="skc-bg" style="background-image:url('images/photo2.jpg');background-position:40% center"></div>
+        <div class="skc-fallback"></div><div class="skc-overlay"></div>
+        <div class="skc-content">
+          <div class="skc-top"><span class="skc-icon">📖</span><div class="skc-level"><div class="skc-level-dot"></div>Expert</div></div>
+          <div class="skc-name">Storytelling</div>
+          <div class="skc-desc">National award-winning storyteller, crafting narratives that connect emotionally with every audience.</div>
+        </div>
+      </div>
+      <div class="skc lv-proficient wide">
+        <div class="skc-bg" style="background-image:url('images/photo3.jpg')"></div>
+        <div class="skc-fallback"></div><div class="skc-overlay"></div>
+        <div class="skc-content">
+          <div class="skc-top"><span class="skc-icon">📺</span><div class="skc-level"><div class="skc-level-dot"></div>Proficient</div></div>
+          <div class="skc-name">News Presenting & Broadcasting</div>
+          <div class="skc-desc">Trained as a news anchor and radio announcer, comfortable with live scripts, camera presence, and professional broadcast delivery.</div>
+        </div>
+      </div>
+      <div class="skc lv-proficient">
+        <div class="skc-fallback"></div><div class="skc-overlay"></div>
+        <div class="skc-content">
+          <div class="skc-top"><span class="skc-icon">🎧</span><div class="skc-level"><div class="skc-level-dot"></div>Proficient</div></div>
+          <div class="skc-name">Voice Over</div>
+          <div class="skc-desc">Clear, articulate voice delivery adaptable for narration, commercial, and media projects.</div>
+        </div>
+      </div>
+      <div class="skc lv-intermediate">
+        <div class="skc-fallback"></div><div class="skc-overlay"></div>
+        <div class="skc-content">
+          <div class="skc-top"><span class="skc-icon">✍️</span><div class="skc-level"><div class="skc-level-dot"></div>Intermediate</div></div>
+          <div class="skc-name">Script Writing</div>
+          <div class="skc-desc">Writing MC scripts, news scripts, and communication materials for various event formats.</div>
+        </div>
+      </div>
+      <div class="skc lv-intermediate">
+        <div class="skc-fallback"></div><div class="skc-overlay"></div>
+        <div class="skc-content">
+          <div class="skc-top"><span class="skc-icon">📱</span><div class="skc-level"><div class="skc-level-dot"></div>Intermediate</div></div>
+          <div class="skc-name">Social Media & Content</div>
+          <div class="skc-desc">Managing personal brand presence across Instagram @jihannlia and TikTok @namieros.</div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-langs reveal">
+      <div class="lang-card-new">
+        <div class="lang-flag-big">🇮🇩</div>
+        <div class="lang-info"><div class="lang-name-new">Indonesian</div><div class="lang-sub-new">Mother tongue</div></div>
+        <div class="lang-lv-badge lb-native">Native</div>
+      </div>
+      <div class="lang-card-new">
+        <div class="lang-flag-big">🇬🇧</div>
+        <div class="lang-info"><div class="lang-name-new">English</div><div class="lang-sub-new">Competitions & radio</div></div>
+        <div class="lang-lv-badge lb-prof">Proficient</div>
+      </div>
+      <div class="lang-card-new">
+        <div class="lang-flag-big">🇰🇷</div>
+        <div class="lang-info"><div class="lang-name-new">Korean</div><div class="lang-sub-new">Currently learning</div></div>
+        <div class="lang-lv-badge lb-beg">Beginner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="cb1"></div><div class="cb2"></div>
+  <div class="contact-inner reveal">
+    <div class="contact-eyebrow">✦ Get In Touch</div>
+    <h2 class="contact-title">Let's Create<br><span class="grad">Something Amazing</span></h2>
+    <p class="contact-sub">Looking for a professional Presenter, MC, or Voice Over talent? Let's make your next event unforgettable.</p>
+    <div class="contact-cards">
+      <a href="https://wa.me/6289525600595" class="contact-card wa-btn" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp · Book Now
+      </a>
+      <a href="https://instagram.com/jihannlia" class="contact-card" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        @jihannlia
+      </a>
+      <a href="https://tiktok.com/@namieros" class="contact-card" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        @namieros
+      </a>
+    </div>
+    <div class="contact-divider"></div>
+    <a href="/cdn-cgi/l/email-protection#ed8784858c838c9881848c978c859f8c8384d4d5ad8a808c8481c38e8280" class="contact-email"><span class="__cf_email__" data-cfemail="90faf9f8f1fef1e5fcf9f1eaf1f8e2f1fef9a9a8d0f7fdf1f9fcbef3fffd">[email&#160;protected]</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Jihan.az</div>
+    <span class="footer-copy">© 2025 Jihan Aulia Zahrani · All rights reserved</span>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+      <a href="https://instagram.com/jihannlia" target="_blank">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// CURSOR
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+if(window.innerWidth>960){
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  (function a(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2.2)';ring.style.opacity='0.7';ring.style.transform='translate(-50%,-50%) scale(1.4)';});
+    el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';ring.style.opacity='0.4';ring.style.transform='translate(-50%,-50%) scale(1)';});
+  });
+}
+
+// HAMBURGER
+const ham=document.getElementById('hamburger'),mobMenu=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mobMenu.classList.toggle('open');});
+document.querySelectorAll('.mob-link').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('open');mobMenu.classList.remove('open');}));
+
+// LANYARD
+const lEl=document.getElementById('lanyardEl');
+let lx=0,ly=0,ltx=0,lty=0;
+if(window.innerWidth>960){
+  document.addEventListener('mousemove',e=>{ltx=(e.clientX-window.innerWidth/2)/(window.innerWidth/2)*13;lty=(e.clientY-window.innerHeight/2)/(window.innerHeight/2)*5;});
+  (function b(){lx+=(ltx-lx)*0.05;ly+=(lty-ly)*0.05;if(lEl)lEl.style.transform=`rotate(${lx}deg) translateY(${ly}px)`;requestAnimationFrame(b);})();
+}
+
+// LIGHTBOX — support optional Instagram link
+function openLightbox(src, caption, igUrl){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightboxCaption').textContent=caption||'';
+  const igBtn=document.getElementById('lightboxIgBtn');
+  if(igUrl){
+    igBtn.href=igUrl;
+    igBtn.style.display='inline-flex';
+  } else {
+    igBtn.style.display='none';
+  }
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('lightboxClose').onclick=closeLightbox;
+document.getElementById('lightbox').addEventListener('click',function(e){
+  if(e.target===this||e.target===document.getElementById('lightboxImg'))closeLightbox();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80);});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ACTIVE NAV
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a[data-section]');
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(a=>a.classList.remove('active'));
+      const active=document.querySelector(`.nav-links a[data-section="${entry.target.id}"]`);
+      if(active)active.classList.add('active');
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+sections.forEach(s=>navObs.observe(s));
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
